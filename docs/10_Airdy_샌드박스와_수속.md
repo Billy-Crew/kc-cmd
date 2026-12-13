@@ -3,7 +3,7 @@
 `airdy` 는 조회·샌드박스 실행 도구입니다. 서버 상태를 바꾸지 않고 서비스 상태를 조회하고, `cfg/` 에 정의한 수속(procedure)을 격리된 샌드박스 루트에서 실행해 결과를 JSON 으로 받습니다.
 
 !!! warning "사용 가능 버전"
-    `airdy` 는 AI-READY / PBLOCK.preview 브랜치(`kuanta.qp` 의 `ai-ready` / `pblock`)에 있으며, main 릴리스에는 아직 포함되지 않습니다. 이 문서의 명령은 해당 브랜치 체크아웃 기준으로 작성했습니다.
+    `airdy` 는 AI-READY / PBLOCK.preview 브랜치(`ai-ready` / `pblock`)에 있으며, main 릴리스에는 아직 포함되지 않습니다. 이 문서의 명령은 해당 브랜치 체크아웃 기준으로 작성했습니다.
 
 실행 파일은 저장소 루트의 `airdy/bin/airdy` 입니다. 아래 예시에서는 `airdy` 로 줄여 씁니다. 모든 명령의 표준 출력은 JSON 이고, 오류는 stderr 와 종료 코드로 전달됩니다.
 
