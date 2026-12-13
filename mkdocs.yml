@@ -55,6 +55,7 @@ nav:
       - 운영 도구: 08_운영-도구.md
   - 응용 활용:
       - 증적을 TXT/CSV로 변환하기: 09_증적-TXT-CSV-변환.md
+      - Airdy 샌드박스와 수속: 10_Airdy_샌드박스와_수속.md
 
 markdown_extensions:
   - admonition
