@@ -165,13 +165,16 @@ airdy live up <node> --apply
 ### 6.1 test
 
 ```bash
-airdy test <suite|pure> [--json|--tap] [--keep-sandbox]
+airdy test <suite|pure|changed|quick|full> [--json|--tap] [--keep-sandbox]
 ```
 
-테스트 스위트 또는 `pure` 모드를 실행한다. `--json` 또는 `--tap`으로 출력 형식을 지정하며, `--keep-sandbox`는 테스트 후 샌드박스를 보존한다.
+테스트 스위트, `pure` 모드, 또는 단일 공유 샌드박스를 재사용하는 `changed`·`quick`·`full` 모드를 실행한다. `--json` 또는 `--tap`으로 출력 형식을 지정하며, `--keep-sandbox`는 테스트 후 샌드박스를 보존한다.
 
 ```bash
 airdy test pure --json
+airdy test changed
+airdy test quick
+airdy test full
 ```
 
 ### 6.2 audit sample
