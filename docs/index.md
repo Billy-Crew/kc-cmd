@@ -34,6 +34,7 @@ kc [명령어] [인자]
 | [서비스 모니터링](06_서비스-모니터링.md) | `ps`, `stat`, `queue`, `check-pulse`, `u_diag_local_node`, `log`, `strace` |
 | [증적 조회와 재생](07_증적-조회와-재생.md) | `audit-log`, `play`, `cli` |
 | [kc knav-audit 증적 탐색기](11_knav-audit-증적-탐색기.md) | `knav-audit` TUI — 검색·던지기·북마크 (스크린샷 안내) |
+| [kc knav-replay 증적 재생기](12_knav-replay-증적-재생기.md) | `knav-replay` TUI — 일괄재생·CSV/TXT/audit 추출 (스크린샷 안내) |
 | [운영 도구](08_운영-도구.md) | `u_switchover_emit`, 캐시·파일 정리, 설정 도구 |
 | [증적을 TXT/CSV로 변환하기](09_증적-TXT-CSV-변환.md) | `kc play` 와 `cb_convert` 로 증적에서 원하는 전문만 변환하는 응용 활용 |
 | [Airdy 샌드박스와 수속](10_Airdy_샌드박스와_수속.md) | AI-READY 프리뷰 브랜치의 수속 샌드박스 실행과 조회 명령 (`airdy`) |
