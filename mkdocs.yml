@@ -53,6 +53,8 @@ nav:
       - 서비스 모니터링: 06_서비스-모니터링.md
       - 증적 조회와 재생: 07_증적-조회와-재생.md
       - 운영 도구: 08_운영-도구.md
+  - knav-audit 증적 탐색기:
+      - kc knav-audit 사용법: 11_knav-audit-증적-탐색기.md
   - 응용 활용:
       - 증적을 TXT/CSV로 변환하기: 09_증적-TXT-CSV-변환.md
       - Airdy 샌드박스와 수속: 10_Airdy_샌드박스와_수속.md
