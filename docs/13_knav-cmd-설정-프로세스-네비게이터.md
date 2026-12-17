@@ -1,73 +1,78 @@
-# kc knav-cmd — 설정·레이아웃·프로세스·채널 TUI 네비게이터
+# kc knav-cmd — 설정·프로세스 네비게이터
 
-`kc knav-cmd` 는 PMR 서버의 **설정·레이아웃·프로세스·채널 사전**을 한 화면에서 키보드로 탐색하고, 프로세스 기동/종료나 레이아웃 up/down 같은 조작까지 확인 절차를 거쳐 수행하는 TUI 도구입니다.
+`kc knav-cmd`는 PMR 운영 환경의 **홈 대시보드**와 **4대 탐색 화면(Layouts · Processes · Config · Channels)** 을 통합 제공하는 터미널 UI(TUI) 도구입니다.  
+실시간 시스템·네트워크·큐·디스크 추이 확인부터 프로세스 상태 점검, 레이아웃/설정 계층 탐색, 채널 딕셔너리 조회까지 단일 화면에서 수행할 수 있습니다.
 
-```bash
-kc knav-cmd
-```
+> 기존 구버전 트리 뷰가 필요할 때는 레거시 명령인 `kc knav-cmd0`를 사용할 수 있습니다.
 
-![knav-cmd 홈 대시보드](assets/knav-cmd/01-home-dashboard.png)
+---
 
-## 1. 첫 화면 — 서버 대시보드
+## 1. HOME 대시보드
 
-`kc knav-cmd` 를 실행하면 **HOME 대시보드**가 먼저 나옵니다. 서버의 현재 상태를 한 눈에 보여 주고, 여기서 `[세부설정]` 메뉴로 들어가 실제 탐색을 시작합니다.
+`kc knav-cmd`를 실행하면 **4패널 HOME 대시보드**가 가장 먼저 표시됩니다.
 
-화면은 4개 위젯으로 구성됩니다.
+![knav-cmd 홈 대시보드](assets/knav-cmd/home.png)
 
-| 위젯 | 내용 |
+### 패널 구성
+
+| 영역 | 주요 표시 항목 |
 |---|---|
-| **[시간/상태]** | 큰 블록 숫자 시계(KST `HH:MM:SS` — 시:분은 노랑, 초는 흰색), 날짜, NYSE(뉴욕)·CME(시카고) 시각, `EMIT (PMR)` 송출 플래그(ON=초록 / OFF=빨강), 레이아웃·채널·설정 요약 |
-| **[시스템 리소스]** | 전체 CPU 사용률, 메모리 사용률, NIC IN/OUT 트래픽, `/dev/mqueue` 메시지 큐 크기를 **braille 라인 차트**로 표시. 코어별 CPU 사용률과 LOAD/UP 도 함께 |
-| **[Top Processes]** | CPU 를 많이 쓰는 상위 프로세스(PID, CPU%, MEM, NAME) |
-| **[세부설정]** | Layouts / Processes / Config / Channels 4개 탐색 메뉴(건수 표시) |
+| **PMR 상태 · 시계** | 상단 `EMIT(PMR) ON/OFF` 대형 상태 블록, 한국 표준시(`Asia/Seoul`) 대형 블록 시계 및 `NYSE` / `CME` 시각 |
+| **시스템 리소스 (Area Chart)** | `CPU` / `MEM`, `NIC IN` / `NIC OUT`, `MQ` / `DISK`를 **2패널 쌍(2-Panel Pair)** Area Chart로 표시 (실행 시 빈 버퍼에서 0.5초 간격으로 실시간 누적) |
+| **코어별 CPU · 프로세스 요약** | 코어별 CPU 사용률 바(`c00..c15`), PMR 프로세스 실행/누락 요약 및 **Top Processes** CPU·메모리 상위 목록 |
+| **세부설정 메뉴** | `1. Layouts`, `2. Processes`, `3. Config`, `4. Channels` 진입 메뉴 (방향키/숫자키 선택 후 `Enter`) |
 
-!!! info "시계열 그래프"
-    CPU·메모리·네트워크·메시지 큐 그래프는 프로그램을 시작한 시점부터 메모리 안에만 쌓이는 **최근 30초 시계열**입니다. 처음에는 비어 있다가 시간이 지나면서 채워집니다(디스크에 기록하지 않음).
+---
 
-### 홈 대시보드 키
+## 2. 4대 세부 화면
+
+HOME의 `[세부설정]`에서 항목을 선택하거나 숫자 단축키(`1`–`4`)로 각 화면에 바로 진입합니다.
+
+### 1) Layouts — 3패인 Master-Slave 레이아웃 탐색 (`1`)
+
+![knav-cmd Layouts 화면](assets/knav-cmd/layouts.png)
+
+- 좌측 `[Layouts]`, 중앙 `[Apps & recv2r]`, 우측 `[Config / Actions]`의 **3패인 Master-Slave** 구조로 레이아웃 구성과 연결된 앱·규칙·액션을 한눈에 확인합니다.
+- 좌우 방향키(`←` / `→`) 또는 `Tab`으로 포커스 패인을 전환하며 계층을 따라 탐색합니다.
+
+### 2) Processes — 서비스 그룹별 프로세스 상태 (`2`)
+
+![knav-cmd Processes 화면](assets/knav-cmd/processes.png)
+
+- `APP.INST`, `STATE`, `PID`, `CPU%`, `MEM`, `QUEUE`, `CMD` 컬럼으로 프로세스 상태를 표시합니다.
+- 기본 진입 시 서비스 그룹(`capo`, `kas`, `pmr`, `recv2r` 등)이 **접힌 상태(`[▶]`)** 로 표시되며 `total / running / missed` 요약을 제공합니다. `Enter` 또는 `→`로 그룹을 펼치고(`▼`), `CMD` 컬럼에서 실행 명령과 `yES-XXXX` 등 인스턴스 식별 정보를 확인할 수 있습니다.
+
+### 3) Config — 설정 파일 카테고리 및 상세 (`3`)
+
+![knav-cmd Config 화면](assets/knav-cmd/config.png)
+
+- `actions`, `rules`, `specifications`, `spec_components`, `fn_process`, `app (JSON Procedures)`, `service (App Configs)` 등 **7개 설정 카테고리**와 우측 `[Detail]` 미리보기를 제공합니다.
+- 주요 설정 항목의 소스 파일 경로와 정의 내용을 터미널 내에서 즉시 열람할 수 있습니다.
+
+### 4) Channels — 채널 사용 현황 및 딕셔너리 (`4`)
+
+![knav-cmd Channels 화면](assets/knav-cmd/channels.png)
+
+- 상단 `[USED]` / `[ALL]` 탭으로 **현재 레이아웃에서 사용 중인 채널**과 **전체 채널 딕셔너리**를 전환할 수 있습니다 (`[` / `]` 키).
+- 상태 이상 채널은 강조 색상(Yellow / Red)으로 구분되며, 우측 `[Channel Detail]`에서 `dict_channels.moon` 정의 발췌를 바로 확인합니다.
+
+---
+
+## 3. 공통 키 조작
 
 | 키 | 동작 |
 |---|---|
-| `↑` / `↓` | `[세부설정]` 메뉴 항목 이동 |
-| `ENTER` | 선택한 항목의 트리 화면으로 진입 |
-| `1` ~ `4` | Layouts / Processes / Config / Channels 로 바로 진입 |
-| `F5` | 전체 새로고침 |
-| `?` | 도움말 |
-| `Ctrl+Q` | 종료 확인 |
+| `↑` / `↓` | 목록 항목 이동 |
+| `←` / `→` / `Tab` | 패인 전환 · 그룹 펼침/접기 |
+| `Enter` | 선택 항목 진입 · 상세 보기 |
+| `1` – `4` | `Layouts` / `Processes` / `Config` / `Channels` 바로 가기 |
+| `[` / `]` | `Channels` 화면 `[USED]` / `[ALL]` 탭 전환 |
+| `ESC` / `q` | 이전 화면(HOME)으로 복귀 (단독 `ESC` 50ms 이내 인식), HOME에서는 종료 |
+| `F1` / `?` | 도움말 오버레이 열기/닫기 |
 
-## 2. 세부설정 — 4대 탐색 트리
+---
 
-`[세부설정]` 메뉴에서 `ENTER` 를 누르면 **좌측 트리 + 우측 상세 패널** 구조의 탐색 화면으로 들어갑니다.
+## 4. 주의 및 참고
 
-![knav-cmd 트리 화면](assets/knav-cmd/02-tree.png)
-
-| 루트 | 내용 |
-|---|---|
-| **Layouts** | 활성 레이아웃(`cfg/env.moon` 의 services)과 그 안의 PMR 인스턴스. 인스턴스별 recv2r, inbound actions 체인(`act 'route' → next`) 확인 |
-| **Processes** | `<app>` 그룹별 프로세스 인스턴스. `running`(노랑)/`unmanaged`(흰색)/`missed`(빨강) 상태 색상 |
-| **Config** | actions(이름·desc·aliases), rules, specifications, spec_components, fn_process 목록과 raw 파일 보기 |
-| **Channels** | 컴파일된 채널 사전(`cfg/channel_dictionary.json`)의 채널 ID·name·type·addr·port |
-
-### 트리 화면 키
-
-| 키 | 동작 |
-|---|---|
-| `↑` / `↓` / `PgUp` / `PgDn` / `Home` / `End` | 이동 |
-| `→` / `ENTER` | 트리 펼치기 · 하위 진입 · Raw 파일 보기 |
-| `←` / `ESC` / `q` | 상위로 복귀 (트리 루트에서는 HOME 대시보드로) |
-| `Tab` | 좌측 트리 ↔ 우측 상세 패널 전환 |
-| `/` | 증분 필터 입력 |
-| `F5` | 전체 새로고침 |
-| `?` | 도움말 |
-| `Ctrl+Q` | 종료 확인 |
-
-### 프로세스 · 레이아웃 조작 (확인 절차 필수)
-
-| 대상 | 키 | 동작 |
-|---|---|---|
-| 프로세스(`proc_inst`) | `r` / `k` / `x` | run / kill / restart — 화면에 표시된 난수 토큰을 입력해야 실행 |
-| 프로세스(`proc_inst`) | `F` | force restart (토큰 생략) |
-| 레이아웃(`layout`) | `u` / `d` / `R` | layout up / down / restart (기본 dry-run, `a` 로 apply 모드 토글 시 확인 절차 후 실제 적용) |
-
-!!! warning "실수 방지"
-    프로세스 kill/restart 와 레이아웃 apply 는 되돌리기 어려운 조작입니다. `kc knav-cmd` 는 확인 토큰 입력과 공유 프로세스 경고(활성 레이아웃 N개 참조)를 거치지 않으면 실행하지 않습니다.
+- `kc knav-cmd`는 **조회·모니터링 전용** TUI입니다. 프로세스 시작/중지/재시작이나 설정 변경은 각각 `kc start` / `kc stop` / `kc restart` 또는 `kc set` 명령을 사용하세요.
+- HOME 대시보드의 리소스 시계열은 메모리 내 링 버퍼만 사용하므로 별도 디스크 파일을 남기지 않습니다.
