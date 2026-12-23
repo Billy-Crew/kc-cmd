@@ -31,6 +31,7 @@ kc [명령어] [인자]
 |---|---|
 | [명령어 한눈에 보기](02_명령어-한눈에-보기.md) | 이 문서가 다루는 명령어 전체 목록 |
 | [초기 설정과 점검](03_초기-설정과-점검.md) | `init`, `compile`, `test`, `run-TEST` |
+| [PMR 종합 진단 (`kc doctor`)](14_kc-doctor-진단.md) | `doctor` — 읽기 전용 환경·레이아웃·NIC·H/W·송출·IPC·채널 종합 진단 (`OK`/`WARN`/`FAIL`) |
 | [송출 설정](04_송출-설정.md) | `set-emit` |
 | [서비스 기동과 종료](05_서비스-기동과-종료.md) | `service`, `all-services`, `run`, `kill`, `lockclear` |
 | [서비스 모니터링](06_서비스-모니터링.md) | `ps`, `stat`, `queue`, `check-pulse`, `u_diag_local_node`, `log`, `strace` |
