@@ -61,6 +61,9 @@ nav:
   - 응용 활용:
       - 증적을 TXT/CSV로 변환하기: 09_증적-TXT-CSV-변환.md
       - Airdy 샌드박스와 수속: 10_Airdy_샌드박스와_수속.md
+  - UDP 테스트 도구:
+      - Receive-Check (수신 점검): receive-check.md
+      - Send-Checker (송신 점검): send-checker.md
 
 markdown_extensions:
   - admonition
