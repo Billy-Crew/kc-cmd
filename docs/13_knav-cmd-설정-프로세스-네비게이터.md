@@ -17,7 +17,7 @@
 
 | 영역 | 주요 표시 항목 |
 |---|---|
-| **시간 · EMIT 상태** | 한국 표준시(`Asia/Seoul`) 3줄 대형 블록 시계 + `NYSE` / `CME` 시각, **`KQP`(공유메모리) vs `PMR`(`.runtime`) 분리 EMIT 상태** (`KQP:ON\|OFF \| PMR:ON\|OFF(가동수)`). 두 값이 다르면 **`DIFF` / `[불일치]` 빨강 강조**, PMR `ON`인데 가동 프로세스가 0개이면 **노랑 경고** 표시 |
+| **시간 · EMIT 상태** | 한국 표준시(`Asia/Seoul`) 3줄 대형 블록 시계 + `NYSE` / `CME` 시각, **`KQP`(공유메모리) / `PMR`(`.runtime`) 개별 3줄 EMIT 블록** (`ON`=초록 / `OFF`=빨강 / `-`=회색, 불일치 시 라벨 `KQP!`/`PMR!` 및 하단 `[불일치]` 빨강 강조, 좁은 화면에서는 개별 색상 텍스트 폴백) 및 상세 라인(`KQP:ON\|OFF \| PMR:ON\|OFF(가동수)`) |
 | **시스템 리소스 (Area Chart)** | `CPU` / `MEM`, `NIC IN` / `NIC OUT` (복수 물리 NIC 합산), `MQ` / `DISK` (다중 파티션 중 최고 사용률 헤더 + 파티션별 바)를 **2패널 쌍(2-Panel Pair)** Area Chart로 표시 (1초 주기 갱신, 메모리 내 링 버퍼만 사용) |
 | **코어별 CPU · Top Processes** | 코어별 CPU 사용률 바(`c00..c15`) 및 시스템 상위 프로세스(`PID` · `CPU%` · `MEM` · `NAME`) 목록 |
 | **세부설정 메뉴** | `1. Layouts`, `2. Processes`, `3. Config`, `4. Channels` 진입 메뉴 (방향키/숫자키 선택 후 `Enter`) |
