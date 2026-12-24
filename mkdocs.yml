@@ -48,17 +48,17 @@ nav:
   - 설정과 점검:
       - 초기 설정과 점검: 03_초기-설정과-점검.md
       - 송출 설정: 04_송출-설정.md
-      - PMR 종합 진단 (kc doctor): 14_kc-doctor-진단.md
+      - PMR 종합 진단: 14_kc-doctor-진단.md
   - 서비스 운영:
       - 서비스 기동과 종료: 05_서비스-기동과-종료.md
       - 서비스 모니터링: 06_서비스-모니터링.md
       - 증적 조회와 재생: 07_증적-조회와-재생.md
       - 운영 도구: 08_운영-도구.md
   - knav 탐색기:
-      - kc knav-cmd 사용법 (기본 네비게이터): 13_knav-cmd-설정-프로세스-네비게이터.md
-      - kc knav-audit 사용법 (증적 탐색기): 11_knav-audit-증적-탐색기.md
-      - kc knav-replay 사용법 (증적 재생기): 12_knav-replay-증적-재생기.md
-      - kc knav-io 사용법 (실시간 채널 STAT): 15_knav-io-실시간-채널-통계.md
+      - 기본 네비게이터: 13_knav-cmd-설정-프로세스-네비게이터.md
+      - 증적 탐색기: 11_knav-audit-증적-탐색기.md
+      - 증적 재생기: 12_knav-replay-증적-재생기.md
+      - 실시간 채널 STAT: 15_knav-io-실시간-채널-통계.md
   - 응용 활용:
       - 증적을 TXT/CSV로 변환하기: 09_증적-TXT-CSV-변환.md
       - Airdy 샌드박스와 수속: 10_Airdy_샌드박스와_수속.md
