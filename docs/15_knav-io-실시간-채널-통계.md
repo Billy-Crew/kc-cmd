@@ -13,9 +13,17 @@ kc knav-io help    # 도움말 출력
 
 ## 1. 화면 구성
 
-두 개의 하부 화면(탭)을 전환합니다:
+두 개의 하부 화면(탭)을 전환합니다. *(아래 스크린샷은 `STAT v2` 픽스처 기반 렌더 캡처입니다.)*
 
-- **`1: 입수채널 (RX)`**: UDP 수신 누적건수(`TOTAL`), 초당 건수(`TPS`), 직전 갱신 대비 증분(`DELTA`, 예: `+120`), 마지막 I/O 시각(`LAST I/O`).
+### 입수채널 (RX)
+
+![knav-io 입수채널 RX 화면](assets/knav-io/01-rx-channels.png)
+
+### 송출채널 (TX)
+
+![knav-io 송출채널 TX 화면](assets/knav-io/02-tx-channels.png)
+
+- **`1: 입수채널 (RX)`**: UDP 수신 누적건수(`TOTAL`), 초당 건수(`TPS`), 직전 갱신 대비 증분(`DELTA`, 예: `+142`), 마지막 I/O 시각(`LAST I/O`).
 - **`2: 송출채널 (TX)`**: UDP 송출 동일 지표.
 
 | 컬럼 | 색상 | 설명 |
@@ -42,9 +50,14 @@ kc knav-io help    # 도움말 출력
 | `q` / `ESC` | 모달 닫기 / 필터 해제 / 종료 확인 |
 | `Ctrl+Q` | 즉시 종료 |
 
+### 도움말 모달 (`F1` / `?`)
+
+![knav-io F1 도움말 모달](assets/knav-io/03-help-modal.png)
+
 ## 3. 주의사항
 
 - **양방향 UDP 소켓의 `LAST I/O`**: `boltlog` `STAT v2` 의 `OBJ.last_tsc`/`FLOW.last_tsc` 는 `rd`/`wr` 공용 1개이므로, 동일 소켓에서 양방향 통신 시 수신/송신 시각을 따로 구분할 수 없습니다.
 - **루프백 표시 기본값**: 기본은 `127.*` / `::1` 포함 전체 표시(`[lo]` 태그)이며, `l` 키로 숨길 수 있습니다.
 - **Fail-open**: SHM 미생성(`ENOENT`)·권한 부족(`EACCES`)·`INIT` 상태·잘못된 헤더 시 크래시하지 않고 상태 메시지만 표시합니다.
 - **읽기 전용 보장**: `shm_open(O_RDONLY)` + `mmap(PROT_READ, MAP_SHARED)` 만 사용하며, 리더는 `data/mtemp/knav-io/shm_reader.moon` 한 모듈에 캡슐화되어 있습니다.
+- **후속(미구현)**: `SPEC`(메시지 헤더 5바이트별) 통계, TCP(바이트), 흐름도, 큐 정보, SHM 구조 은닉.
