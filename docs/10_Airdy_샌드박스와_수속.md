@@ -17,7 +17,7 @@
 
 ## 2. sandbox
 
-격리된 샌드박스에서 `$v17` 프로세스를 기동·정지·조회한다. 샌드박스는 노드 프로파일(`cfg/nodes/<node>/`)을 기반으로 구성된다.
+격리된 샌드박스에서 `$v17` 프로세스를 기동·정지·조회한다. 샌드박스는 `cfg/nodes/<node>/` 노드 프로파일을 기반으로 구성된다.
 
 ### 2.1 서브커맨드
 
@@ -43,16 +43,16 @@
 3. Stage 2: `pmr`을 기동한다.
 4. Stage 3: `kqp`를 기동한다.
 
-각 단계는 순차적으로 진행되며, 프로세스별 readiness는 `/vnt.<app>.<inst>*` 큐 또는 `Q (/vnt.` 로그 폴링으로 확인한다. readiness 대기 상한은 `AIRDY_READY_TIMEOUT`(기본 10초)이다.
+각 단계는 순차적으로 진행되며, 프로세스별 readiness는 `/vnt.<app>.<inst>*` 큐 또는 `Q (/vnt.` 로그 폴링으로 확인한다. readiness 대기 상한은 `AIRDY_READY_TIMEOUT` 기본 10초이다.
 
-로그는 `$SBX/log/*.out`에 기록되며, `AIRDY_LOG_MAX_BYTES`(기본 20MB) 임계 도달 시 로테이션하고 `AIRDY_LOG_KEEP`(기본 3)개를 보관한다.
+로그는 `$SBX/log/*.out`에 기록되며, `AIRDY_LOG_MAX_BYTES` 기본 20MB 임계 도달 시 로테이션하고 `AIRDY_LOG_KEEP` 기본 3개를 보관한다.
 
 ### 2.3 stop
 
 `stop`은 다음 절차로 프로세스를 정지한다.
 
 1. `run/ns.ipc` inode 또는 `v17=<sbx>\0` 정확 일치로 대상 프로세스를 식별한다.
-2. `SIGTERM`을 전송하고 `AIRDY_STOP_TIMEOUT`(기본 5초) 동안 대기한다.
+2. `SIGTERM`을 전송하고 `AIRDY_STOP_TIMEOUT` 기본 5초 동안 대기한다.
 3. 대기 후에도 잔존하면 `SIGKILL`로 에스컬레이션하며, 결과에 `escalated`를 표기한다.
 4. 정지 후 `ps`로 잔존 프로세스가 0인지 검증하며, 결과에 `remaining`을 표기한다.
 
@@ -153,12 +153,12 @@ airdy live up <node> --apply
 
 | 변수 | 설명 | 기본값 |
 |------|------|--------|
-| `AIRDY_V21_OUT` | v21 바이너리/라이브러리(`vapp`, `kc`) 경로 오버라이드 | (없음) |
+| `AIRDY_V21_OUT` | `vapp`, `kc` 바이너리/라이브러리 경로 오버라이드 | 없음 |
 | `AIRDY_READY_TIMEOUT` | 기동 readiness 대기 상한(초) | `10` |
 | `AIRDY_STOP_TIMEOUT` | 정지 시 `SIGTERM`→`SIGKILL` 대기 상한(초) | `5` |
-| `AIRDY_LOG_MAX_BYTES` | 로그 로테이션 임계 크기(바이트) | `20971520` (20MB) |
+| `AIRDY_LOG_MAX_BYTES` | 로그 로테이션 임계 크기(바이트) | `20971520` · 20MB |
 | `AIRDY_LOG_KEEP` | 보관할 로테이션 로그 수 | `3` |
-| `AIRDY_SAMPLE_DLOG` | 외부 증적 샘플(`ksc_20261211.audit` 등) 디렉터리 | (없음) |
+| `AIRDY_SAMPLE_DLOG` | `ksc_20261211.audit` 등 외부 증적 샘플 디렉터리 | 없음 |
 
 ## 6. 테스트 및 보조 도구
 
