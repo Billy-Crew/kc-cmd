@@ -58,6 +58,7 @@ nav:
       - kc knav-cmd 사용법 (기본 네비게이터): 13_knav-cmd-설정-프로세스-네비게이터.md
       - kc knav-audit 사용법 (증적 탐색기): 11_knav-audit-증적-탐색기.md
       - kc knav-replay 사용법 (증적 재생기): 12_knav-replay-증적-재생기.md
+      - kc knav-io 사용법 (실시간 채널 STAT): 15_knav-io-실시간-채널-통계.md
   - 응용 활용:
       - 증적을 TXT/CSV로 변환하기: 09_증적-TXT-CSV-변환.md
       - Airdy 샌드박스와 수속: 10_Airdy_샌드박스와_수속.md

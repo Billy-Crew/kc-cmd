@@ -39,6 +39,7 @@ kc [명령어] [인자]
 | **knav 탐색기** — [kc knav-cmd 사용법](13_knav-cmd-설정-프로세스-네비게이터.md) | **기본 네비게이터** — 서버 대시보드·레이아웃/프로세스/설정/채널 탐색 (스크린샷 안내) |
 | knav 탐색기 — [kc knav-audit 사용법](11_knav-audit-증적-탐색기.md) | `knav-audit` TUI — 증적 검색·던지기·북마크 (스크린샷 안내) |
 | knav 탐색기 — [kc knav-replay 사용법](12_knav-replay-증적-재생기.md) | `knav-replay` TUI — 일괄재생·CSV/TXT/audit 추출 (스크린샷 안내) |
+| knav 탐색기 — [kc knav-io 사용법](15_knav-io-실시간-채널-통계.md) | `knav-io` TUI — `boltlog` `STAT v2` SHM 읽기 전용 UDP 입수/송출 실시간 통계 |
 | [운영 도구](08_운영-도구.md) | `u_switchover_emit`, 캐시·파일 정리, 설정 도구 |
 | [증적을 TXT/CSV로 변환하기](09_증적-TXT-CSV-변환.md) | `kc play` 와 `cb_convert` 로 증적에서 원하는 전문만 변환하는 응용 활용 |
 | [Airdy 샌드박스와 수속](10_Airdy_샌드박스와_수속.md) | AI-READY 프리뷰 브랜치의 수속 샌드박스 실행과 조회 명령 (`airdy`) |
