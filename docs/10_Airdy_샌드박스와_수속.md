@@ -1,6 +1,6 @@
-# Airdy 샌드박스와 수속
+# Airdy 샌드박스와 실행
 
-이 문서는 `airdy` CLI(`airdy/bin/airdy`)의 서브커맨드, 환경변수, 노드 프로파일 규약을 기술한다. `airdy`의 인터페이스 표면은 CLI, REST, MCP 세 가지가 있으나 본 문서는 CLI만 다룬다. REST 및 MCP 표면은 별도 문서에서 기술한다.
+`airdy` 는 격리된 샌드박스에서 PMR 설정을 조회하고 테스트를 실행하는 CLI 도구입니다.
 
 ## 1. airdy 개요
 
@@ -195,7 +195,7 @@ airdy audit sample ksc 20261211 ksc 20261212
 airdy slice --src <증적접두어> --out <디렉터리> [필터]
 ```
 
-`airdy/runner/slice_audit.moon`을 통해 증적에서 지정 구간을 잘라 테스트 픽스처를 생성한다.
+증적에서 지정 구간을 잘라 테스트 픽스처를 생성한다.
 
 ```bash
 airdy slice --src $AIRDY_SAMPLE_DLOG/ksc_20261211.audit --out /tmp/slice_out
